@@ -4,6 +4,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: cd "Ucheba po novomu" && chmod +x gradlew && ./gradlew assembleDebug
+      - run: cd Ucheba_po_novomu && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
-        with: { name: app, path: "Ucheba po novomu/app/build/outputs/apk/debug/*.apk" }
+        with: { name: app, path: Ucheba_po_novomu/app/build/outputs/apk/debug/*.apk }
