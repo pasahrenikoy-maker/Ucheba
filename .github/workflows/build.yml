@@ -39,11 +39,31 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Configure Maven mirror
+        working-directory: Ucheba_po_novomu/frontend/android
+        run: |
+          cat > maven-mirror.init.gradle <<'EOF'
+          allprojects {
+              buildscript {
+                  repositories {
+                      maven {
+                          url 'https://maven-central.storage-download.googleapis.com/maven2'
+                      }
+                  }
+              }
+              repositories {
+                  maven {
+                      url 'https://maven-central.storage-download.googleapis.com/maven2'
+                  }
+              }
+          }
+          EOF
+
       - name: Build debug APK
         working-directory: Ucheba_po_novomu/frontend/android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew --init-script maven-mirror.init.gradle assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
