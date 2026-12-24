@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "Учёба по новому",
+  "short_name": "Учёба",
+  "description": "Твой планировщик учёбы: задачи, расписание, заметки и фокус.",
+  "lang": "ru",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f6fb",
+  "theme_color": "#111629",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "appId": "com.ucheba.ponovomu",
+  "appName": "Учёба по новому",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
